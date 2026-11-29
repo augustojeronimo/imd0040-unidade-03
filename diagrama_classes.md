@@ -302,30 +302,7 @@ classDiagram
     }
 ```
 
-## 4. Excecoes personalizadas
-
-Todas as excecoes estao declaradas em `Excecoes.java`. Elas sao package-private porque o projeto usa um unico pacote; assim, todas as classes da aplicacao conseguem utiliza-las sem criar um arquivo para cada excecao.
-
-```mermaid
-classDiagram
-    Exception <|-- NegocioException
-    NegocioException <|-- DadosInvalidosException
-    NegocioException <|-- CredenciaisInvalidasException
-    NegocioException <|-- AcessoNegadoException
-    NegocioException <|-- EntidadeNaoEncontradaException
-    NegocioException <|-- TransicaoEstadoInvalidaException
-    NegocioException <|-- EquipamentoIndisponivelException
-    EquipamentoIndisponivelException <|-- EquipamentoJaDoadoException
-    NegocioException <|-- EstoqueInsuficienteException
-    NegocioException <|-- LimiteRecuperacoesExcedidoException
-    NegocioException <|-- InstituicaoInativaException
-    NegocioException <|-- RemocaoNaoPermitidaException
-    NegocioException <|-- OperacaoNaoPermitidaException
-    NegocioException <|-- PersistenciaException
-    RuntimeException <|-- FimDeEntradaException
-```
-
-## 5. Observacoes de modelagem
+## 4. Observacoes de modelagem
 
 - Os atributos das entidades sao privados e acessados por metodos publicos.
 - `Material` e `Operacao` sao abstratas porque representam conceitos compartilhados por outras classes.
@@ -336,6 +313,6 @@ classDiagram
 - A persistencia salva o grafo de objetos completo, preservando as referencias entre as classes.
 
 
-## 3. Persistência em arquivos
+## 5. Persistência em arquivos
 
 A classe `Persistencia` concentra a leitura e a gravação das tabelas de texto previstas no escopo: `usuarios.txt`, `instituicoes.txt`, `equipamentos.txt`, `pecas.txt`, `recuperacoes.txt`, `pecas_utilizadas.txt`, `descartes.txt`, `pecas_reaproveitadas.txt`, `doacoes.txt`, `doacao_equipamentos.txt` e `sequencias.txt`. Os relacionamentos são salvos por ID e reconstruídos na carga. A gravação usa arquivos `.tmp` e cópias `.bak` para permitir recuperação quando um conjunto principal está incompleto ou inconsistente.
