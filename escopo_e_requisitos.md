@@ -161,14 +161,6 @@ Peças não possuem fluxo de estados; são controladas por quantidade em estoque
 | `PecaUtilizada` | Concreta | recuperacao, peca, quantidade | Valida quantidade e debita a peça na conclusão. |
 | `PecaReaproveitada` | Concreta | descarte, peca, quantidade | Registra a origem da entrada de estoque vinda de um descarte. |
 
-**Total: 13 classes de domínio** (10 concretas + 3 abstratas). Mesmo sem contar as abstratas, o mínimo de 10 é atingido.
-
-Decisões de modelagem:
-- **`Estoque` foi removido** como classe de domínio: a quantidade pertence à `Peca` (o que também dá à `Peca` membros próprios, exigência da Observação 3), e as consultas sobre o conjunto de peças ficam no repositório/serviço (não contabilizados).
-- **`ItemDoacao` foi removido**: não possuía dados próprios além do vínculo. A `Doacao` mantém a lista de equipamentos, e o `Equipamento` referencia no máximo uma `Doacao`.
-- **`Descarte` foi adicionado**: sem ele não haveria onde registrar data, responsável, motivo e peças reaproveitadas, o que é necessário para o histórico de descartes.
-- **`Operacao` foi adicionada** como abstração comum de `Recuperacao`, `Descarte` e `Doacao`, servindo ao histórico e ao polimorfismo (seção 11.2).
-
 O diagrama de classes UML completo está em [diagrama_classes.md](diagrama_classes.md).
 
 ## 10. Relacionamentos e multiplicidades
@@ -217,7 +209,7 @@ O diagrama de classes UML completo está em [diagrama_classes.md](diagrama_class
 
 ## 12. Exceções personalizadas
 
-Todas herdam de `NegocioException` (checked, herda de `Exception`), o que obriga a camada de interface a tratá-las e exibir uma mensagem adequada.
+Todas são subclasses de `Excecao.java`
 
 | Exceção | Situação |
 | --- | --- |
